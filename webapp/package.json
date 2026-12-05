@@ -7,7 +7,7 @@
     "dev": "next dev",
     "dev:turbo": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
+    "start": "node --max-old-space-size=320 node_modules/next/dist/bin/next start",
     "lint": "next lint",
     "seed": "node prisma/seed.cjs",
     "test": "node --import ./tests/register.mjs --test tests/*.test.mjs",
