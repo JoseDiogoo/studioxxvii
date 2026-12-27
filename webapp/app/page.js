@@ -147,7 +147,10 @@ export default async function Home() {
               <div className={styles.faixaGrupo} key={copia} aria-hidden={copia > 0 ? "true" : undefined}>
                 {fotos.map((src) => (
                   <div className={styles.faixaItem} key={src}>
-                    <Image src={src} alt={copia === 0 ? "Trabalho do Studio XXVII" : ""} fill quality={90} sizes="(max-width: 700px) 280px, 420px" />
+                    {/* unoptimized: os .webp da galeria já vêm leves (~100 KB). Pelo otimizador (/_next/image) cada foto
+                        demorava >1s no Render Free e, com 4 cópias da faixa, os pedidos acumulavam e algumas ficavam
+                        em branco. Assim as 4 cópias usam o mesmo URL estático e vêm da cache do browser. */}
+                    <Image src={src} alt={copia === 0 ? "Trabalho do Studio XXVII" : ""} fill unoptimized />
                   </div>
                 ))}
               </div>
